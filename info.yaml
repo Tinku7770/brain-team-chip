@@ -1,0 +1,56 @@
+# Tiny Tapeout project information
+project:
+  title:        "Brain Team"      # Project title
+  author:       "Tinku7770"      # Your name
+  discord:      ""      # Your discord username, for communication and automatically assigning you a Tapeout role (optional)
+  description:  "Five tiny neurons vote on a yes/no answer and learn new rules on the chip"      # One line description of what your project does
+  language:     "Verilog" # other examples include SystemVerilog, Amaranth, VHDL, etc
+  clock_hz:     10000       # Clock frequency in Hz (or 0 if not applicable)
+
+  # How many tiles your design occupies? A single tile is about 202x155 uM.
+  tiles: "1x1"          # Valid values: 1x1, 1x2, 2x2, 3x2, 4x2, 6x2, 8x2, 3x4, 4x4, 5x4, 6x4 or 8x4
+
+  # Your top module name must start with "tt_um_". Make it unique by including your github username:
+  top_module:  "tt_um_tinku7770_brain_team"
+
+  # List your project's source files here.
+  # Source files must be in ./src and you must list each source file separately, one per line.
+  # Don't forget to also update `PROJECT_SOURCES` in test/Makefile.
+  source_files:
+    - "project.v"
+
+# The pinout of your project. Leave unused pins blank. DO NOT delete or add any pins.
+# This section is for the datasheet/website. Use descriptive names (e.g., RX, TX, MOSI, SCL, SEG_A, etc.).
+pinout:
+  # Inputs
+  ui[0]: "Switch 1"
+  ui[1]: "Switch 2"
+  ui[2]: "Switch 3"
+  ui[3]: "Switch 4"
+  ui[4]: "Team size: 3 cells"
+  ui[5]: "Team size: 1 cell"
+  ui[6]: ""
+  ui[7]: "WRONG (teach)"
+
+  # Outputs
+  uo[0]: "SEG_A (always off)"
+  uo[1]: "SEG_B"
+  uo[2]: "SEG_C (always on)"
+  uo[3]: "SEG_D"
+  uo[4]: "SEG_E"
+  uo[5]: "SEG_F"
+  uo[6]: "SEG_G (always on)"
+  uo[7]: "SEG_DP (WRONG is held)"
+
+  # Bidirectional pins
+  uio[0]: "Cell 1 votes yes"
+  uio[1]: "Cell 2 votes yes"
+  uio[2]: "Cell 3 votes yes"
+  uio[3]: "Cell 4 votes yes"
+  uio[4]: "Cell 5 votes yes"
+  uio[5]: "Yes votes bit 0"
+  uio[6]: "Yes votes bit 1"
+  uio[7]: "Yes votes bit 2"
+
+# Do not change!
+yaml_version: 6
